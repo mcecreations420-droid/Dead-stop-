@@ -1,0 +1,11 @@
+{
+  "name": "Dead Stop",
+  "short_name": "Dead Stop",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FFF8EC",
+  "icons": [
+    { "src": "assets/avatars/beta-pioneer.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}

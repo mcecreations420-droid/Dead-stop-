@@ -2,7 +2,7 @@ const st=document.createElement("style");st.textContent=".og{background:#18243E;
 const p=document.querySelector(".panel"),stg=document.getElementById("stage"),ri=document.getElementById("ringImg"),m=document.getElementById("msg");document.body.style.alignContent="start";p.insertAdjacentHTML("afterbegin","<div class=og>Built to pay the people · OGs helped build the business · Bigger cash prizes coming as ad revenue scales</div><div class=tr id=tbar><button class=\"tb on\" data-t=1-Ring>1-Ring</button><button class=tb data-t=3-Ring>3-Ring</button><button class=tb data-t=10-Ring>10-Ring</button></div>");stg.insertAdjacentHTML("beforeend","<div class=bst id=bst></div>");p.insertAdjacentHTML("afterend","<div class=sec><h3 id=lh style=margin:0>1-Ring Lounge &amp; Rankings</h3><div style=display:flex;gap:8px;align-items:center;margin:8px><div class=stk><img id=av src=assets/avatars/beta-pioneer.png><img class=bd src=assets/borders/victor-1r.png></div><input id=un value=BetaPioneer maxlength=18 style=flex:1;padding:6px;border-radius:9px;border:2px solid #E7DCC8></div><div style=display:flex;gap:6px;margin-bottom:8px;font-size:11px;font-weight:800><button class=tb id=ms type=button>Mascot</button><label class=tb style=cursor:pointer>Photo Album<input id=ph type=file accept=image/* hidden></label></div><div id=rk></div><div id=cf style=max-height:190px;overflow-y:auto></div><input id=ci placeholder=\"Share a win or loss...\" style=width:100%;padding:7px;border-radius:9px;border:2px solid #E7DCC8;margin-top:6px><div style=display:flex;align-items:center;margin-top:6px;font-size:11px;font-weight:700><label><input id=as type=checkbox checked> Attach stop snap</label><button id=sd class=btn style=margin-left:auto>Post</button></div></div>");
 const $=id=>document.getElementById(id),bst=$("bst"),fxs=new Set(),posts=[{u:"BetaPioneer",t:"1-Ring",a:"assets/avatars/beta-pioneer.png",x:"Locked in for beta rewards and the unbuyable 1-Ring Victor border.",s:null}];let tier="1-Ring",av="assets/avatars/beta-pioneer.png",best=null,snap=null,fc="#FF5A1F";const rr=()=>{$("rk").innerHTML="<div class=it style=align-items:center><b>#1</b><div class=stk><img src="+av+"><img class=bd src=assets/borders/victor-1r.png></div><div><b>"+(($("un").value||"BetaPioneer").trim())+"</b><div>"+tier+" · "+(best===null?"No stop yet":"Best: "+best+" px")+"</div></div></div>"};const rc=()=>{$("cf").innerHTML=posts.map(q=>"<div class=it><div class=stk><img src="+q.a+"><img class=bd src=assets/borders/victor-1r.png></div><div><b>"+q.u+" · "+q.t+"</b><div>"+q.x+"</div>"+(q.s?"<div style=display:flex;gap:6px;align-items:center;margin-top:4px;background:#fff;padding:4px;border-radius:8px;border:1px solid #E7DCC8><img src="+q.s.i+" style=width:32px;height:32px;border-radius:6px><div><b style=color:"+(q.s.w?"#059669":"#DC2626")+">"+(q.s.w?"WIN":"LOSS")+" · "+q.s.l+"</b><div>"+q.s.e+" px</div></div></div>":"")+"</div></div>").join("")};$("tbar").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;tier=b.dataset.t;document.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x===b));$("lh").textContent=tier+" Lounge & Rankings";rr()};$("un").oninput=rr;$("ms").onclick=()=>{av="assets/avatars/beta-pioneer.png";$("av").src=av;rr()};$("ph").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{av=r.result;$("av").src=av;rr()};r.readAsDataURL(f)};$("sd").onclick=()=>{const x=$("ci").value.trim();if(!x)return;posts.push({u:($("un").value||"BetaPioneer").trim(),t:tier,a:av,x,s:$("as").checked&&snap?snap:null});$("ci").value="";rc()};new MutationObserver(()=>{const mt=m.textContent.match(/([0-9.]+)\s*px/);if(!mt)return;const er=+mt[1],lbl=m.textContent.split("(")[0].trim(),win=er<=10;if(best===null||er<best)best=er.toFixed(2);const c=document.createElement("canvas");c.width=c.height=120;const k=c.getContext("2d");k.fillStyle="#FFF8EC";k.fillRect(0,0,120,120);const sc=(ri.style.transform.match(/scale\(([0-9.]+)\)/)||[1,0.5])[1],d=110*sc;if(ri.complete&&ri.naturalWidth)k.drawImage(ri,60-d/2,60-d/2,d,d);k.strokeStyle="#18243E";k.lineWidth=2;k.beginPath();k.arc(60,60,26,0,6.3);k.stroke();snap={i:c.toDataURL(),w:win,l:lbl,e:er.toFixed(2)};bst.style.borderColor=win?"#059669":"#FF5A5F";bst.classList.remove("go");void bst.offsetWidth;bst.classList.add("go");rr()}).observe(m,{childList:true});document.querySelector(".sec").insertAdjacentHTML("afterend","<div class=sec><h3 style=margin:0 0 8px>Cosmetic Shop (Multi-Pick)</h3><div id=fxb style=display:flex;gap:6px;flex-wrap:wrap><button class=ch data-fx=fire>Colored Fire</button><button class=ch data-fx=lightning>Lightning</button><button class=ch data-fx=dragon>Spiraling Dragon</button></div></div>");$("fxb").onclick=e=>{const b=e.target.closest("[data-fx]");if(!b)return;const k=b.dataset.fx;fxs.has(k)?fxs.delete(k):fxs.add(k);b.classList.toggle("on",fxs.has(k));const fl=[];if(fxs.has("fire"))fl.push("drop-shadow(0 0 12px "+fc+")");if(fxs.has("lightning"))fl.push("drop-shadow(0 0 14px #38BDF8)");if(fxs.has("dragon"))fl.push("drop-shadow(0 0 16px #10B981)");ri.style.filter=fl.join(" ")};rr();rc();
 const sws=["#FF5A1F","#EC4899","#8B5CF6","#10B981"];$("fxb").insertAdjacentHTML("afterend","<div id=\"swc\" style=\"display:flex;gap:6px;align-items:center;margin:8px 0;font-size:11px;font-weight:800\"><span>Fire:</span>"+sws.map(c=>"<button type=\"button\" data-c=\""+c+"\" style=\"width:22px;height:22px;padding:0;border-radius:50%;border:2px solid #E7DCC8;cursor:pointer;background:"+c+"\"></button>").join("")+"</div><div style=\"font-size:11px;font-weight:700;opacity:.72\">Loaded rings: OG Ring (more unlock as PNGs are added to assets/rings/)</div>");$("swc").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;fc=b.dataset.c;if(fxs.has("fire")){const fl=["drop-shadow(0 0 12px "+fc+")"];if(fxs.has("lightning"))fl.push("drop-shadow(0 0 14px #38BDF8)");if(fxs.has("dragon"))fl.push("drop-shadow(0 0 16px #10B981)");ri.style.filter=fl.join(" ")}};
-try{const sv=JSON.parse(localStorage.getItem("ds_v1")||"null");if(sv){if(sv.u)$("un").value=sv.u;if(sv.av){av=sv.av;$("av").src=av}if(sv.best!=null)best=sv.best;if(Array.isArray(sv.p)&&sv.p.length){posts.length=0;sv.p.forEach(x=>posts.push(x))}if(sv.fc)fc=sv.fc;if(Array.isArray(sv.fx))sv.fx.forEach(k=>{fxs.add(k);const b=document.querySelector("[data-fx=\""+k+"\"]");if(b)b.classList.add("on")});const fl=[];if(fxs.has("fire"))fl.push("drop-shadow(0 0 12px "+fc+")");if(fxs.has("lightning"))fl.push("drop-shadow(0 0 14px #38BDF8)");if(fxs.has("dragon"))fl.push("drop-shadow(0 0 16px #10B981)");ri.style.filter=fl.join(" ");rr();rc()}}catch(e){}const saveDS=()=>{try{localStorage.setItem("ds_v1",JSON.stringify({u:$("un").value,av:av.length<200000?av:"assets/avatars/beta-pioneer.png",best,p:posts.slice(-15),fc,fx:[...fxs]}))}catch(e){}};["un","ms","ph","sd","fxb","swc"].forEach(id=>{const el=$(id);if(el)el.addEventListener("click",()=>setTimeout(saveDS,80))});$("un").addEventListener("input",saveDS);new MutationObserver(saveDS).observe(m,{childList:true});
+try{try{const sv=JSON.parse(localStorage.getItem("ds_v1")||"null");if(sv){if(sv.u)$("un").value=sv.u;if(sv.av){av=sv.av;$("av").src=av}if(sv.best!=null)best=sv.best;if(Array.isArray(sv.p)&&sv.p.length){posts.length=0;sv.p.forEach(x=>posts.push(x))}if(sv.fc)fc=sv.fc;if(Array.isArray(sv.fx))sv.fx.forEach(k=>{fxs.add(k);const b=document.querySelector("[data-fx=\""+k+"\"]");if(b)b.classList.add("on")});const fl=[];if(fxs.has("fire"))fl.push("drop-shadow(0 0 12px "+fc+")");if(fxs.has("lightning"))fl.push("drop-shadow(0 0 14px #38BDF8)");if(fxs.has("dragon"))fl.push("drop-shadow(0 0 16px #10B981)");ri.style.filter=fl.join(" ");rr();rc()}}catch(e){}const saveDS=()=>{try{localStorage.setItem("ds_v1",JSON.stringify({u:$("un").value,av:av.length<200000?av:"assets/avatars/beta-pioneer.png",best,p:posts.slice(-15),fc,fx:[...fxs]}))}catch(e){}};["un","ms","ph","sd","fxb","swc"].forEach(id=>{const el=$(id);if(el)el.addEventListener("click",()=>setTimeout(saveDS,80))});$("un").addEventListener("input",saveDS);new MutationObserver(saveDS).observe(m,{childList:true});}catch(e){}
 
 ;(()=>{const H={"#ef4444":"hue-rotate(-42deg) saturate(1.4)","#38bdf8":"hue-rotate(165deg) saturate(1.3)","#10b981":"hue-rotate(95deg) saturate(1.3)","#a855f7":"hue-rotate(235deg) saturate(1.35)","#f59e0b":"hue-rotate(0deg) saturate(1.15)"};if(typeof ri!=="undefined"&&ri&&typeof fxs!=="undefined"&&fxs.has("fire")){const k=String(fc||"").trim().toLowerCase();const h=H[k]||"hue-rotate(45deg) saturate(1.3)";if(!ri.style.filter.includes("hue-rotate"))ri.style.filter=(ri.style.filter+" "+h).trim();}})();
 ;(()=>{
@@ -152,4 +152,44 @@ try{const sv=JSON.parse(localStorage.getItem("ds_v1")||"null");if(sv){if(sv.u)$(
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+})();
+;(()=>{
+  const KEY="ds_taps_v1";
+  const TIERS=[100,500,1000,5000,10000];
+  let st={taps:0,unlocked:[]};
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(raw&&typeof raw==="object"){
+      st.taps=Number(raw.taps)||0;
+      st.unlocked=Array.isArray(raw.unlocked)?raw.unlocked:[];
+    }
+  }catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+  const render=()=>{
+    const anchor=document.getElementById("modeBests")||document.getElementById("setHud");
+    if(!anchor||!anchor.parentElement)return;
+    let bar=document.getElementById("tapMilestones");
+    if(!bar){
+      bar=document.createElement("div");
+      bar.id="tapMilestones";
+      bar.style.cssText="font-size:12px;font-weight:600;color:#4b5563;margin:-4px 0 8px;padding:0 4px;";
+      anchor.parentElement.insertBefore(bar,anchor.nextSibling);
+    }
+    const next=TIERS.find(t=>st.taps<t);
+    const goal=next?("Next ring: "+st.taps+"/"+next+" taps"):"All tap rings unlocked";
+    bar.textContent="Taps: "+st.taps+" · "+goal+" ("+st.unlocked.length+"/"+TIERS.length+")";
+  };
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("button");
+    if(!b||!/^(STOP|TAP)$/i.test(b.textContent.trim()))return;
+    st.taps+=1;
+    TIERS.forEach(t=>{
+      const id="tap-"+t;
+      if(st.taps>=t&&!st.unlocked.includes(id))st.unlocked.push(id);
+    });
+    save();
+    render();
+  });
+  render();
+  setInterval(render,400);
 })();

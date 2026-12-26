@@ -117,7 +117,7 @@
       cancelAnimationFrame(raf);
       running = false;
       const errPx = Math.abs(scale * 120 - 56).toFixed(2);
-      msg.textContent = `Error: ${errPx} px`;
+      msg.textContent = `${errPx<=3?"DEAD STOP!":errPx<=10?"CLUTCH!":errPx<=22?"SO CLOSE":"MISSED"} (${errPx} px)`;
       startBtn.disabled = true;
       setTimeout(() => {
         scale = 1;
@@ -144,5 +144,5 @@
       cleanBtn.textContent = `Clean Ring: ${hidden ? "OFF" : "ON"}`;
     };
   </script>
-</body>
+<script src="app.js"></script></body>
 </html>

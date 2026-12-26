@@ -194,3 +194,108 @@ try{try{const sv=JSON.parse(localStorage.getItem("ds_v1")||"null");if(sv){if(sv.
   render();
   setInterval(render,400);
 })();
+;(()=>{
+  const KEY="ds_shop_v1";
+  const CATALOG=[
+    {id:"og",name:"OG Ring",file:"assets/rings/og.png",price:"Free",tier:"free",filter:""},
+    {id:"tap-100",name:"Spark 100",file:"assets/rings/tap-100.png",price:"100 taps",tier:"tap",need:100,filter:"hue-rotate(30deg) saturate(1.35)"},
+    {id:"tap-500",name:"Pulse 500",file:"assets/rings/tap-500.png",price:"500 taps",tier:"tap",need:500,filter:"hue-rotate(95deg) saturate(1.35)"},
+    {id:"tap-1000",name:"Cobalt 1K",file:"assets/rings/tap-1000.png",price:"1,000 taps",tier:"tap",need:1000,filter:"hue-rotate(165deg) saturate(1.4)"},
+    {id:"tap-5000",name:"Royal 5K",file:"assets/rings/tap-5000.png",price:"5,000 taps",tier:"tap",need:5000,filter:"hue-rotate(235deg) saturate(1.4)"},
+    {id:"tap-10000",name:"Apex 10K",file:"assets/rings/tap-10000.png",price:"10,000 taps",tier:"tap",need:10000,filter:"hue-rotate(-42deg) saturate(1.5)"},
+    {id:"crimson",name:"Crimson Edge",file:"assets/rings/crimson.png",price:"$0.99",tier:"paid",filter:"hue-rotate(-38deg) saturate(1.45)"},
+    {id:"glacier",name:"Glacier Core",file:"assets/rings/glacier.png",price:"$0.99",tier:"paid",filter:"hue-rotate(155deg) saturate(1.3)"},
+    {id:"bundle-pro",name:"Pro Ring Bundle",file:"assets/rings/bundle-pro.png",price:"$19.99",tier:"bundle",filter:"hue-rotate(205deg) saturate(1.45)"},
+    {id:"pass-50",name:"50-Ring Pass",file:"assets/rings/pass-50.png",price:"$39.99",tier:"sub",filter:"hue-rotate(285deg) saturate(1.5)"}
+  ];
+  let shop={owned:["og"],equipped:"og"};
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(raw&&typeof raw==="object"){
+      shop.owned=Array.isArray(raw.owned)&&raw.owned.length?raw.owned:["og"];
+      shop.equipped=raw.equipped||"og";
+    }
+  }catch(e){}
+  const saveShop=()=>{try{localStorage.setItem(KEY,JSON.stringify(shop));}catch(e){}};
+  const getTaps=()=>{
+    try{
+      const t=JSON.parse(localStorage.getItem("ds_taps_v1")||"null");
+      return t&&Number(t.taps)||0;
+    }catch(e){return 0;}
+  };
+  const isOwned=item=>{
+    if(item.tier==="free"||shop.owned.includes(item.id))return true;
+    if(item.tier==="tap"&&getTaps()>=item.need)return true;
+    return false;
+  };
+  const applySkin=item=>{
+    const r=document.getElementById("ringImg");
+    if(!r)return;
+    if(!r.dataset.ogSrc)r.dataset.ogSrc=r.getAttribute("src")||"";
+    const probe=new Image();
+    probe.onload=()=>{r.src=item.file;};
+    probe.onerror=()=>{if(r.dataset.ogSrc)r.src=r.dataset.ogSrc;};
+    probe.src=item.file;
+    const base=r.style.filter.replace(/hue-rotate\([^)]*\)\s*saturate\([^)]*\)/g,"").trim();
+    r.style.filter=(base+" "+(item.filter||"")).trim();
+  };
+  const renderStore=()=>{
+    const heading=[...document.querySelectorAll("*")].find(el=>el.children.length===0&&/Cosmetic Shop/.test(el.textContent));
+    const card=heading&&heading.parentElement;
+    if(!card)return;
+    let box=document.getElementById("ringStore");
+    if(!box){
+      box=document.createElement("div");
+      box.id="ringStore";
+      box.style.cssText="margin-top:10px;max-height:240px;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px;border:1px solid #e5e7eb;border-radius:12px;background:#fffbeb;";
+      card.appendChild(box);
+    }
+    const ogSrc=(document.getElementById("ringImg")||{}).src||"";
+    box.innerHTML="";
+    CATALOG.forEach(item=>{
+      const owned=isOwned(item);
+      const eq=shop.equipped===item.id;
+      const tile=document.createElement("div");
+      tile.style.cssText="border:1px solid "+(eq?"#0f172a":"#e5e7eb")+";border-radius:10px;padding:8px;background:#fff;text-align:center;font-size:12px;";
+      const img=document.createElement("img");
+      img.src=item.file;
+      img.onerror=()=>{img.onerror=null;if(ogSrc)img.src=ogSrc;};
+      img.style.cssText="width:46px;height:46px;object-fit:contain;margin:0 auto 4px;display:block;filter:"+(item.filter||"none")+";";
+      const nm=document.createElement("div");
+      nm.style.cssText="font-weight:700;color:#111827;";
+      nm.textContent=item.name;
+      const pr=document.createElement("div");
+      pr.style.cssText="font-size:11px;color:#4b5563;margin:2px 0 6px;";
+      pr.textContent=eq?"Equipped":(owned?"Owned":item.price);
+      const row=document.createElement("div");
+      row.style.cssText="display:flex;gap:4px;justify-content:center;";
+      const pv=document.createElement("button");
+      pv.textContent="Preview";
+      pv.style.cssText="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid #cbd5e1;background:#f8fafc;";
+      pv.onclick=()=>applySkin(item);
+      row.appendChild(pv);
+      if(owned){
+        const b=document.createElement("button");
+        b.textContent=eq?"Active":"Equip";
+        b.style.cssText="font-size:11px;padding:3px 6px;border-radius:6px;border:0;background:#0f172a;color:#fff;";
+        b.onclick=()=>{shop.equipped=item.id;saveShop();applySkin(item);renderStore();};
+        row.appendChild(b);
+      }else if(item.tier!=="tap"){
+        const b=document.createElement("button");
+        b.textContent="Buy";
+        b.style.cssText="font-size:11px;padding:3px 6px;border-radius:6px;border:0;background:#ef4444;color:#fff;";
+        b.onclick=()=>{if(!shop.owned.includes(item.id))shop.owned.push(item.id);shop.equipped=item.id;saveShop();applySkin(item);renderStore();};
+        row.appendChild(b);
+      }
+      tile.appendChild(img);
+      tile.appendChild(nm);
+      tile.appendChild(pr);
+      tile.appendChild(row);
+      box.appendChild(tile);
+    });
+  };
+  const startItem=CATALOG.find(x=>x.id===shop.equipped);
+  if(startItem&&startItem.id!=="og")setTimeout(()=>applySkin(startItem),120);
+  renderStore();
+  setInterval(()=>{if(!document.getElementById("ringStore"))renderStore();},500);
+})();

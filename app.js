@@ -91,3 +91,37 @@ try{const sv=JSON.parse(localStorage.getItem("ds_v1")||"null");if(sv){if(sv.u)$(
   fillHud();
   setInterval(fillHud,300);
 })();
+;(()=>{
+  const KEY="ds_bests_v1";
+  let sb={b3:null,b10:null};
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(raw&&typeof raw==="object")sb={b3:raw.b3??null,b10:raw.b10??null};
+  }catch(e){}
+  const saveSB=()=>{try{localStorage.setItem(KEY,JSON.stringify(sb));}catch(e){}};
+  let lastAvg="";
+  const update=()=>{
+    const hud=document.getElementById("setHud");
+    if(!hud||!hud.parentElement)return;
+    const txt=hud.textContent.trim();
+    const mt=txt.match(/^(3|10)-Ring Avg:\s*(\d+(?:\.\d+)?)\s*px/);
+    if(mt&&txt!==lastAvg){
+      lastAvg=txt;
+      const mode=mt[1],val=Number(parseFloat(mt[2]).toFixed(2));
+      if(mode==="3"&&(sb.b3===null||val<sb.b3)){sb.b3=val;saveSB();}
+      if(mode==="10"&&(sb.b10===null||val<sb.b10)){sb.b10=val;saveSB();}
+    }
+    let bar=document.getElementById("modeBests");
+    if(!bar){
+      bar=document.createElement("div");
+      bar.id="modeBests";
+      bar.style.cssText="font-size:12px;font-weight:600;color:#4b5563;margin:-4px 0 8px;padding:0 4px;";
+      hud.parentElement.insertBefore(bar,hud.nextSibling);
+    }
+    const s3=sb.b3!==null?sb.b3.toFixed(2)+" px":"--";
+    const s10=sb.b10!==null?sb.b10.toFixed(2)+" px":"--";
+    bar.textContent="3-Ring Best Avg: "+s3+" · 10-Ring Best Avg: "+s10;
+  };
+  update();
+  setInterval(update,250);
+})();

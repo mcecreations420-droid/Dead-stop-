@@ -12,6 +12,7 @@ try{try{const sv=JSON.parse(localStorage.getItem("ds_v1")||"null");if(sv){if(sv.
     return m===3||m===10?m:1;
   };
   let mode=getMode(),runs=[],lastTxt="";
+  oneclick=e=>{if(e.target.innerText=="START")lastTxt=""};
   const hud=document.createElement("div");
   hud.id="setHud";
   hud.style.cssText="text-align:center;font-weight:700;margin:6px 0;font-size:14px;";

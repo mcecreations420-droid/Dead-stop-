@@ -125,3 +125,31 @@ try{const sv=JSON.parse(localStorage.getItem("ds_v1")||"null");if(sv){if(sv.u)$(
   update();
   setInterval(update,250);
 })();
+;(()=>{
+  const tick=()=>{
+    const r=document.getElementById("ringImg");
+    if(r&&r.parentElement){
+      const box=r.parentElement;
+      if(getComputedStyle(box).position==="static")box.style.position="relative";
+      let g=document.getElementById("cleanGuide");
+      if(!g){
+        g=document.createElement("div");
+        g.id="cleanGuide";
+        g.style.cssText="position:absolute;border:3px solid #38bdf8;border-radius:50%;pointer-events:none;box-sizing:border-box;transform:translate(-50%,-50%);";
+        box.appendChild(g);
+      }
+      const clean=r.style.opacity==="0";
+      g.style.display=clean?"block":"none";
+      if(clean){
+        const br=box.getBoundingClientRect();
+        const rr=r.getBoundingClientRect();
+        g.style.left=(rr.left-br.left+rr.width/2)+"px";
+        g.style.top=(rr.top-br.top+rr.height/2)+"px";
+        g.style.width=rr.width+"px";
+        g.style.height=rr.height+"px";
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
